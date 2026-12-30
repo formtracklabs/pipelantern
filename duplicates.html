@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Things that are written twice</title><style>*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:0;color:#1c2430;background:#fbfaf7}header{background:#22344f;color:#f6eee2;padding:1rem}header a{color:inherit;text-decoration:none;font-weight:600}main,header div,footer{max-width:46rem;margin:0 auto;padding:0 1rem}main{padding:1.5rem 1rem 3rem}h1{font-size:1.7rem;line-height:1.25;text-wrap:balance}h2{font-size:1.2rem;margin-top:2.4rem}h3{font-size:1rem;margin-bottom:.2rem}pre{padding:.8rem 1rem;overflow-x:auto;background:#fff;border:1px solid #ddd6c8;border-left-width:4px;border-radius:4px;font:14px/1.5 ui-monospace,Consolas,monospace}pre.bad{border-left-color:#b3402e}pre.good{border-left-color:#3b7a4a}p.bad,p.good{margin:1.2rem 0 .3rem;font-size:.9rem}p.bad{color:#9c3424}p.good{color:#2f6a3d}code{background:#efeadf;padding:.1em .3em;border-radius:3px;font-size:.92em}a{color:#1f5fa8}li{margin:.3rem 0}mark{background:#ffe08a;color:#1c2430;padding:0 .2em}footer{font-size:.85rem;color:#5b6472;padding-bottom:2rem}
+@media(prefers-color-scheme:dark){body{color:#e4e2dc;background:#161b24}pre{background:#1d2430;border-color:#39424f}code{background:#28303d}a{color:#8dbcf0}p.bad{color:#f09a8b}p.good{color:#8fcf9f}footer{color:#9aa3b0}}</style></head><body><header><div><a href="index.html">Pipelantern for Jenkins: help</a></div></header><main><h1>Things that are written twice</h1>
+<p>Jenkins accepts each section, variable, option and named value once per block.</p>
+<p class="bad"><b>Refused or risky</b></p><pre class="bad">tools { maven 'Maven 3' }
+tools { jdk 'JDK 21' }</pre>
+<p class="good"><b>Works</b></p><pre class="good">tools {
+    maven 'Maven 3'
+    jdk 'JDK 21'
+}</pre>
+<p>Stages next to each other need different names, because Jenkins shows and restarts them by name:</p>
+<p class="bad"><b>Refused or risky</b></p><pre class="bad">pipeline {
+    agent any
+    stages {
+        stage('Test') { steps { sh 'make unit' } }
+        stage('Test') { steps { sh 'make ui' } }
+    }
+}</pre>
+<p>A variable that is set twice in one <code>environment</code> block is refused as well:</p>
+<p class="bad"><b>Refused or risky</b></p><pre class="bad">environment {
+    MODE = 'fast'
+    MODE = 'full'
+}</pre><h2>Findings on this page</h2><h3><a name="PL104" id="PL104">PL104</a>: Section is written twice</h3><p>Each section can appear once in the same block. Put everything into one.</p><h3><a name="PL107" id="PL107">PL107</a>: Two stages with the same name</h3><p>Stages next to each other need different names, because Jenkins shows and restarts them by name.</p><h3><a name="PL303" id="PL303">PL303</a>: Variable is set twice</h3><p>The same variable can be set once per environment block.</p><h3><a name="PL502" id="PL502">PL502</a>: Condition is written twice in post</h3><p>Put both lists of steps into one block.</p><h3><a name="PL606" id="PL606">PL606</a>: Written twice</h3><p>Jenkins accepts each option and each trigger once per block.</p><h3><a name="PL807" id="PL807">PL807</a>: Same value given twice</h3><p>Each named value can be given once.</p>
+</main><footer>Jenkins® is a registered trademark of LF Charities Inc. Pipelantern is made by Verifeed Studio and is not affiliated with or endorsed by the Jenkins project. <a href="licence.html">Licence</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a></footer></body></html>
